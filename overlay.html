@@ -220,6 +220,20 @@
     50% { transform: scale(1.06); }
     100% { transform: scale(1); }
   }
+  
+  #gauntlet-container {
+    width: 280px;
+    background: rgba(13, 17, 23, 0.96);
+    backdrop-filter: blur(12px);
+    /* ... garde le reste identique ... */
+    
+    .game-card.upcoming { opacity: 0.82; }
+
+    .game-card.done {
+    opacity: 0.85;
+    background: rgba(46, 204, 113, 0.12);
+    border-color: rgba(46, 204, 113, 0.35);
+  }
 </style>
 </head>
 <body>
