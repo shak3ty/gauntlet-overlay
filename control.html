@@ -2,108 +2,377 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>Contrôle Gauntlet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Gauntlet Remote</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&display=swap');
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
   body {
-    background: #131720;
-    color: #f8fafc;
-    font-family: 'Segoe UI', sans-serif;
-    padding: 12px;
     margin: 0;
-  }
-  .controls {
+    padding: 16px;
+    min-height: 100dvh;
+    background: #0d1117;
+    color: #f8fafc;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
     display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 500px;
+    margin-inline: auto;
   }
-  button {
-    flex: 1;
-    padding: 10px;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    background: #283042;
-    color: white;
-    transition: background 0.2s;
+
+  /* En-tête + Statut en direct */
+  .header {
+    background: #161b22;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 14px 16px;
+    text-align: center;
   }
-  button:hover { background: #374158; }
-  button.win { background: #27ae60; }
-  button.win:hover { background: #2ecc71; }
-  .game-btn {
-    display: block;
-    width: 100%;
-    text-align: left;
+
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 6px;
-    padding: 9px 12px;
+  }
+
+  .app-title {
     font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f1c40f;
   }
-  .game-btn.active {
-    background: #f1c40f;
-    color: #000;
+
+  .sync-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+    display: flex;
+    align-items: center;
+    gap: 5px;
   }
-  .reset-btn {
-    margin-top: 10px;
+
+  .sync-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2ecc71;
+  }
+
+  .current-display {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 4px 0 10px 0;
+  }
+
+  .progress-bar-bg {
     width: 100%;
-    background: #c0392b;
-    font-size: 12px;
-    padding: 7px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    overflow: hidden;
   }
-  .reset-btn:hover { background: #e74c3c; }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2ecc71, #f1c40f);
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  /* Liste des jeux */
+  .games-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+    justify-content: center;
+  }
+
+  .game-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #161b22;
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s, border-color 0.2s;
+  }
+
+  .game-btn:active {
+    transform: scale(0.98);
+  }
+
+  .game-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .step-pill {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #64748b;
+  }
+
+  /* État Gagné */
+  .game-btn.done {
+    background: rgba(46, 204, 113, 0.08);
+    border-color: rgba(46, 204, 113, 0.25);
+    color: #94a3b8;
+  }
+  .game-btn.done .step-pill {
+    background: #2ecc71;
+    color: #0d1117;
+  }
+  .game-btn.done .tag {
+    background: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+  }
+
+  /* État En cours */
+  .game-btn.active {
+    background: rgba(241, 196, 15, 0.14);
+    border: 2px solid #f1c40f;
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(241, 196, 15, 0.2);
+  }
+  .game-btn.active .step-pill {
+    background: #f1c40f;
+    color: #0d1117;
+  }
+  .game-btn.active .tag {
+    background: #f1c40f;
+    color: #0d1117;
+  }
+
+  /* Zone tactile pouce en bas */
+  .bottom-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: env(safe-area-inset-bottom, 4px);
+  }
+
+  .main-actions {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 10px;
+  }
+
+  .action-btn {
+    border: none;
+    border-radius: 16px;
+    padding: 18px 14px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+
+  .action-btn:active {
+    transform: scale(0.96);
+  }
+
+  .btn-prev {
+    background: #21262d;
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-win {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: #052e16;
+    font-size: 18px;
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.35);
+  }
+
+  .btn-reset {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    background: rgba(231, 76, 60, 0.1);
+    color: #f87171;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-reset.confirm {
+    background: #e74c3c;
+    color: #ffffff;
+    border-color: #e74c3c;
+  }
 </style>
 </head>
 <body>
 
-<div class="controls">
-  <button id="btn-prev">◀ Retour</button>
-  <button id="btn-next" class="win">Gagné ▶</button>
-</div>
-<div id="buttons-list"></div>
-<button id="btn-reset" class="reset-btn">Réinitialiser le Gauntlet</button>
+  <div class="header">
+    <div class="top-row">
+      <span class="app-title">Gauntlet Remote</span>
+      <span class="sync-badge"><span class="sync-dot"></span><span id="sync-status">En ligne</span></span>
+    </div>
+    <div id="current-display" class="current-display">Chargement...</div>
+    <div class="progress-bar-bg">
+      <div id="progress-bar" class="progress-bar-fill"></div>
+    </div>
+  </div>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+  <div id="buttons-list" class="games-section"></div>
 
-  // REMPLACE PAR LA MÊME URL FIREBASE :
-  const firebaseConfig = {
-    databaseURL: "https://gauntlet-obs-default-rtdb.europe-west1.firebasedatabase.app"
-  };
+  <div class="bottom-controls">
+    <div class="main-actions">
+      <button id="btn-prev" class="action-btn btn-prev">◀ Retour</button>
+      <button id="btn-next" class="action-btn btn-win">✔ GAGNÉ</button>
+    </div>
+    <button id="btn-reset" class="btn-reset">Réinitialiser le Gauntlet</button>
+  </div>
 
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
-  const indexRef = ref(db, 'gauntlet/currentIndex');
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-  const games = ["Fortnite", "Fall Guys", "CS2", "Rocket League", "Brawlhalla"];
-  let currentIndex = 0;
+    // REMPLACE PAR TON URL FIREBASE :
+    const firebaseConfig = {
+      databaseURL: "https://gauntlet-obs-default-rtdb.europe-west1.firebasedatabase.app"
+    };
 
-  function updateIndex(newIdx) {
-    const clamped = Math.max(0, Math.min(games.length, newIdx));
-    set(indexRef, clamped);
-  }
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const indexRef = ref(db, 'gauntlet/currentIndex');
 
-  document.getElementById('btn-prev').onclick = () => updateIndex(currentIndex - 1);
-  document.getElementById('btn-next').onclick = () => updateIndex(currentIndex + 1);
-  document.getElementById('btn-reset').onclick = () => updateIndex(0);
+    const games = ["Fortnite", "Fall Guys", "CS2", "Rocket League", "Brawlhalla"];
+    let currentIndex = 0;
+    let resetConfirmTimer = null;
 
-  function renderButtons(current) {
-    const list = document.getElementById('buttons-list');
-    list.innerHTML = '';
+    function vibrate(ms = 35) {
+      if (navigator.vibrate) navigator.vibrate(ms);
+    }
 
-    games.forEach((name, idx) => {
-      const btn = document.createElement('button');
-      btn.className = 'game-btn' + (idx === current ? ' active' : '');
-      btn.textContent = (idx < current ? '✔ ' : `${idx + 1}. `) + name;
-      btn.onclick = () => updateIndex(idx);
-      list.appendChild(btn);
+    function updateIndex(newIdx) {
+      vibrate(40);
+      const clamped = Math.max(0, Math.min(games.length, newIdx));
+      set(indexRef, clamped);
+    }
+
+    document.getElementById('btn-prev').onclick = () => updateIndex(currentIndex - 1);
+    document.getElementById('btn-next').onclick = () => updateIndex(currentIndex + 1);
+
+    // Double confirmation sur le bouton Reset pour éviter les erreurs au doigt
+    const resetBtn = document.getElementById('btn-reset');
+    resetBtn.onclick = () => {
+      if (!resetBtn.classList.contains('confirm')) {
+        vibrate(25);
+        resetBtn.classList.add('confirm');
+        resetBtn.textContent = "Appuie encore pour confirmer le Reset";
+        resetConfirmTimer = setTimeout(() => {
+          resetBtn.classList.remove('confirm');
+          resetBtn.textContent = "Réinitialiser le Gauntlet";
+        }, 3000);
+      } else {
+        clearTimeout(resetConfirmTimer);
+        resetBtn.classList.remove('confirm');
+        resetBtn.textContent = "Réinitialiser le Gauntlet";
+        updateIndex(0);
+      }
+    };
+
+    function renderUI(current) {
+      const list = document.getElementById('buttons-list');
+      const display = document.getElementById('current-display');
+      const progFill = document.getElementById('progress-bar');
+
+      const pct = Math.min(100, Math.round((current / games.length) * 100));
+      progFill.style.width = `${pct}%`;
+
+      if (current >= games.length) {
+        display.textContent = "🏆 GAUNTLET TERMINÉ !";
+      } else {
+        display.textContent = `${current + 1}. ${games[current]}`;
+      }
+
+      list.innerHTML = '';
+      games.forEach((name, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'game-btn';
+
+        let statusText = "À venir";
+        let pillContent = idx + 1;
+
+        if (idx < current) {
+          btn.classList.add('done');
+          statusText = "Gagné";
+          pillContent = "✔";
+        } else if (idx === current) {
+          btn.classList.add('active');
+          statusText = "En cours";
+        }
+
+        btn.innerHTML = `
+          <div class="game-left">
+            <span class="step-pill">${pillContent}</span>
+            <span>${name}</span>
+          </div>
+          <span class="tag">${statusText}</span>
+        `;
+
+        btn.onclick = () => updateIndex(idx);
+        list.appendChild(btn);
+      });
+    }
+
+    onValue(indexRef, (snapshot) => {
+      const val = snapshot.val();
+      currentIndex = typeof val === 'number' ? val : 0;
+      document.getElementById('sync-status').textContent = "Synchronisé";
+      renderUI(currentIndex);
     });
-  }
-
-  onValue(indexRef, (snapshot) => {
-    const val = snapshot.val();
-    currentIndex = typeof val === 'number' ? val : 0;
-    renderButtons(currentIndex);
-  });
-</script>
+  </script>
 </body>
 </html>
