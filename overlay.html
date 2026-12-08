@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Gauntlet Overlay</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 20px;
+    background: transparent;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+
+  #gauntlet-container {
+    width: 280px;
+    background: rgba(13, 17, 23, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+  }
+
+  .gauntlet-header {
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 12px;
+  }
+
+  .gauntlet-title {
+    font-size: 19px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    background: linear-gradient(45deg, #f1c40f, #ff9f43);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 0 4px 0;
+    filter: drop-shadow(0 2px 6px rgba(241, 196, 15, 0.35));
+  }
+
+  .progress-text {
+    font-size: 11px;
+    color: #cbd5e1;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .progress-bar-bg {
+    width: 100%;
+    height: 7px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2ecc71, #f1c40f);
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  #gauntlet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  #gauntlet-list::before {
+    content: '';
+    position: absolute;
+    left: 34px;
+    top: 30px;
+    bottom: 30px;
+    width: 2px;
+    background: linear-gradient(to bottom, #2ecc71, #f1c40f, rgba(255, 255, 255, 0.12));
+    z-index: 1;
+  }
+
+  .game-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 8px 10px;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 2;
+  }
+
+  .game-img-wrapper {
+    width: 50px;
+    height: 66px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #1e293b;
+  }
+
+  .game-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .game-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex-grow: 1;
+    min-width: 0;
+  }
+
+  .game-number {
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+
+  .game-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .status-badge {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    font-size: 8.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .game-card.done {
+    opacity: 0.65;
+    background: rgba(46, 204, 113, 0.06);
+    border-color: rgba(46, 204, 113, 0.25);
+  }
+  .game-card.done .game-img-wrapper {
+    filter: grayscale(85%) brightness(0.55);
+    border-color: #2ecc71;
+  }
+  .game-card.done .game-img-wrapper::after {
+    content: '✔';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2ecc71;
+    font-size: 22px;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(46, 204, 113, 0.8);
+  }
+  .game-card.done .game-number { color: #2ecc71; }
+  .game-card.done .status-badge {
+    background: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.4);
+  }
+
+  .game-card.current {
+    background: rgba(241, 196, 15, 0.14);
+    border: 2px solid #f1c40f;
+    box-shadow: 0 0 22px rgba(241, 196, 15, 0.3), inset 0 0 12px rgba(241, 196, 15, 0.12);
+    transform: scale(1.03);
+    z-index: 3;
+  }
+  .game-card.current .game-img-wrapper {
+    border-color: #f1c40f;
+    box-shadow: 0 0 12px rgba(241, 196, 15, 0.45);
+  }
+  .game-card.current .game-number { color: #f1c40f; }
+  .game-card.current .game-name { color: #ffffff; }
+  .game-card.current .status-badge {
+    background: #f1c40f;
+    color: #000000;
+    box-shadow: 0 0 8px rgba(241, 196, 15, 0.6);
+    animation: pulse 1.5s infinite;
+  }
+
+  .game-card.upcoming { opacity: 0.55; }
+  .game-card.upcoming .status-badge {
+    background: rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+  <div id="gauntlet-container">
+    <div class="gauntlet-header">
+      <h1 class="gauntlet-title">Gauntlet</h1>
+      <div id="progress-text" class="progress-text">0 / 5 TERMINÉS</div>
+      <div class="progress-bar-bg">
+        <div id="progress-bar" class="progress-bar-fill"></div>
+      </div>
+    </div>
+    <div id="gauntlet-list"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    // REMPLACE PAR TON URL FIREBASE :
+    const firebaseConfig = {
+      databaseURL: "https://gauntlet-obs-default-rtdb.europe-west1.firebasedatabase.app"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const indexRef = ref(db, 'gauntlet/currentIndex');
+
+    const games = [
+      { name: "Fortnite", img: "fortnite.png" },
+      { name: "Fall Guys", img: "fallguys.png" },
+      { name: "CS2", img: "cs2.png" },
+      { name: "Rocket League", img: "rl.png" },
+      { name: "Brawlhalla", img: "brawlhalla.png" }
+    ];
+
+    const container = document.getElementById('gauntlet-list');
+    const progText = document.getElementById('progress-text');
+    const progFill = document.getElementById('progress-bar');
+
+    function render(currentIndex) {
+      container.innerHTML = '';
+      progText.textContent = `${currentIndex} / ${games.length} TERMINÉS`;
+      const pct = Math.min(100, Math.round((currentIndex / games.length) * 100));
+      progFill.style.width = `${pct}%`;
+
+      games.forEach((game, index) => {
+        const card = document.createElement('div');
+        card.className = 'game-card';
+
+        let badgeText = "À VENIR";
+        if (index < currentIndex) {
+          card.classList.add('done');
+          badgeText = "GAGNÉ";
+        } else if (index === currentIndex) {
+          card.classList.add('current');
+          badgeText = "EN COURS";
+        } else {
+          card.classList.add('upcoming');
+        }
+
+        card.innerHTML = `
+          <div class="game-img-wrapper">
+            <img src="${game.img}" alt="${game.name}">
+          </div>
+          <div class="game-info">
+            <div class="game-number">ÉTAPE ${index + 1}</div>
+            <div class="game-name">${game.name}</div>
+          </div>
+          <span class="status-badge">${badgeText}</span>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // Affichage initial puis mise à jour en direct dès que Firebase change
+    render(0);
+    onValue(indexRef, (snapshot) => {
+      const val = snapshot.val();
+      render(typeof val === 'number' ? val : 0);
+    });
+  </script>
+
+</body>
+</html>

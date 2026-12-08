@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Contrôle Gauntlet</title>
+<style>
+  body {
+    background: #131720;
+    color: #f8fafc;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 12px;
+    margin: 0;
+  }
+  .controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #283042;
+    color: white;
+    transition: background 0.2s;
+  }
+  button:hover { background: #374158; }
+  button.win { background: #27ae60; }
+  button.win:hover { background: #2ecc71; }
+  .game-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 6px;
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  .game-btn.active {
+    background: #f1c40f;
+    color: #000;
+  }
+  .reset-btn {
+    margin-top: 10px;
+    width: 100%;
+    background: #c0392b;
+    font-size: 12px;
+    padding: 7px;
+  }
+  .reset-btn:hover { background: #e74c3c; }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <button id="btn-prev">◀ Retour</button>
+  <button id="btn-next" class="win">Gagné ▶</button>
+</div>
+<div id="buttons-list"></div>
+<button id="btn-reset" class="reset-btn">Réinitialiser le Gauntlet</button>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+  // REMPLACE PAR LA MÊME URL FIREBASE :
+  const firebaseConfig = {
+    databaseURL: "TON_URL_FIREBASE_ICI"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const indexRef = ref(db, 'gauntlet/currentIndex');
+
+  const games = ["Fortnite", "Fall Guys", "CS2", "Rocket League", "Brawlhalla"];
+  let currentIndex = 0;
+
+  function updateIndex(newIdx) {
+    const clamped = Math.max(0, Math.min(games.length, newIdx));
+    set(indexRef, clamped);
+  }
+
+  document.getElementById('btn-prev').onclick = () => updateIndex(currentIndex - 1);
+  document.getElementById('btn-next').onclick = () => updateIndex(currentIndex + 1);
+  document.getElementById('btn-reset').onclick = () => updateIndex(0);
+
+  function renderButtons(current) {
+    const list = document.getElementById('buttons-list');
+    list.innerHTML = '';
+
+    games.forEach((name, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'game-btn' + (idx === current ? ' active' : '');
+      btn.textContent = (idx < current ? '✔ ' : `${idx + 1}. `) + name;
+      btn.onclick = () => updateIndex(idx);
+      list.appendChild(btn);
+    });
+  }
+
+  onValue(indexRef, (snapshot) => {
+    const val = snapshot.val();
+    currentIndex = typeof val === 'number' ? val : 0;
+    renderButtons(currentIndex);
+  });
+</script>
+</body>
+</html>
