@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Compteur W/L Overlay</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap');
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 16px;
+    background: transparent;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+
+  #score-container {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(13, 17, 23, 0.96);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 12px 18px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+  }
+
+  .stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 75px;
+    padding: 6px 12px;
+    border-radius: 10px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  /* Victoires */
+  .win-box {
+    background: rgba(46, 204, 113, 0.12);
+    border: 1px solid rgba(46, 204, 113, 0.35);
+  }
+  .win-box .stat-label { color: #2ecc71; }
+  .win-box .stat-value {
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(46, 204, 113, 0.5);
+  }
+
+  /* Séparateur */
+  .divider {
+    width: 1px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  /* Défaites */
+  .loss-box {
+    background: rgba(231, 76, 60, 0.12);
+    border: 1px solid rgba(231, 76, 60, 0.35);
+  }
+  .loss-box .stat-label { color: #e74c3c; }
+  .loss-box .stat-value {
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(231, 76, 60, 0.5);
+  }
+</style>
+</head>
+<body>
+
+  <div id="score-container">
+    <div class="stat-box win-box">
+      <span class="stat-label">Victoires</span>
+      <span id="wins-val" class="stat-value">0</span>
+    </div>
+    <div class="divider"></div>
+    <div class="stat-box loss-box">
+      <span class="stat-label">Défaites</span>
+      <span id="losses-val" class="stat-value">0</span>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    // REMPLACE PAR TON URL FIREBASE :
+    const firebaseConfig = {
+      databaseURL: "TON_URL_FIREBASE_ICI"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const scoreRef = ref(db, 'score');
+
+    onValue(scoreRef, (snapshot) => {
+      const data = snapshot.val() || { wins: 0, losses: 0 };
+      document.getElementById('wins-val').textContent = data.wins ?? 0;
+      document.getElementById('losses-val').textContent = data.losses ?? 0;
+    });
+  </script>
+
+</body>
+</html>
