@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0d1117">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Gauntlet Remote</title>
+<title>Stream Remote</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&display=swap');
 
@@ -25,14 +25,56 @@
     font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
     max-width: 500px;
     margin-inline: auto;
   }
 
-  /* En-tête + Statut en direct */
-  .header {
+  /* Barre d'onglets */
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #161b22;
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .tab-btn {
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #94a3b8;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    background: #f1c40f;
+    color: #0d1117;
+    box-shadow: 0 4px 12px rgba(241, 196, 15, 0.25);
+  }
+
+  .view-section {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+    gap: 14px;
+  }
+  .view-section.active {
+    display: flex;
+  }
+
+  /* --- STYLES COMMUNS --- */
+  .header-card {
     background: #161b22;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
@@ -48,9 +90,9 @@
   }
 
   .app-title {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     color: #f1c40f;
   }
@@ -74,8 +116,9 @@
     background: #2ecc71;
   }
 
+  /* --- SECTION GAUNTLET --- */
   .current-display {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 800;
     color: #ffffff;
     margin: 4px 0 10px 0;
@@ -96,11 +139,10 @@
     transition: width 0.35s ease;
   }
 
-  /* Liste des jeux */
   .games-section {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     flex-grow: 1;
     justify-content: center;
   }
@@ -110,21 +152,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px 16px;
+    padding: 13px 15px;
     border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.08);
     background: #161b22;
     color: #cbd5e1;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.1s, background 0.2s, border-color 0.2s;
   }
-
-  .game-btn:active {
-    transform: scale(0.98);
-  }
+  .game-btn:active { transform: scale(0.98); }
 
   .game-left {
     display: flex;
@@ -133,19 +171,19 @@
   }
 
   .step-pill {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.06);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
   }
 
   .tag {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
     text-transform: uppercase;
     padding: 4px 8px;
@@ -154,38 +192,22 @@
     color: #64748b;
   }
 
-  /* État Gagné */
   .game-btn.done {
     background: rgba(46, 204, 113, 0.08);
     border-color: rgba(46, 204, 113, 0.25);
     color: #94a3b8;
   }
-  .game-btn.done .step-pill {
-    background: #2ecc71;
-    color: #0d1117;
-  }
-  .game-btn.done .tag {
-    background: rgba(46, 204, 113, 0.2);
-    color: #2ecc71;
-  }
+  .game-btn.done .step-pill { background: #2ecc71; color: #0d1117; }
+  .game-btn.done .tag { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
 
-  /* État En cours */
   .game-btn.active {
     background: rgba(241, 196, 15, 0.14);
     border: 2px solid #f1c40f;
     color: #ffffff;
-    box-shadow: 0 0 18px rgba(241, 196, 15, 0.2);
   }
-  .game-btn.active .step-pill {
-    background: #f1c40f;
-    color: #0d1117;
-  }
-  .game-btn.active .tag {
-    background: #f1c40f;
-    color: #0d1117;
-  }
+  .game-btn.active .step-pill { background: #f1c40f; color: #0d1117; }
+  .game-btn.active .tag { background: #f1c40f; color: #0d1117; }
 
-  /* Zone tactile pouce en bas */
   .bottom-controls {
     display: flex;
     flex-direction: column;
@@ -202,7 +224,7 @@
   .action-btn {
     border: none;
     border-radius: 16px;
-    padding: 18px 14px;
+    padding: 16px 14px;
     font-family: inherit;
     font-size: 16px;
     font-weight: 800;
@@ -211,12 +233,8 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: transform 0.1s, opacity 0.2s;
   }
-
-  .action-btn:active {
-    transform: scale(0.96);
-  }
+  .action-btn:active { transform: scale(0.96); }
 
   .btn-prev {
     background: #21262d;
@@ -227,10 +245,87 @@
   .btn-win {
     background: linear-gradient(135deg, #2ecc71, #27ae60);
     color: #052e16;
-    font-size: 18px;
-    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.35);
+    font-size: 17px;
   }
 
+  /* --- SECTION COMPTEUR W/L --- */
+  .wl-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    flex-grow: 1;
+    align-items: center;
+  }
+
+  .wl-card {
+    background: #161b22;
+    border-radius: 18px;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .wl-card.wins { border-color: rgba(46, 204, 113, 0.35); }
+  .wl-card.losses { border-color: rgba(231, 76, 60, 0.35); }
+
+  .wl-title {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .wl-card.wins .wl-title { color: #2ecc71; }
+  .wl-card.losses .wl-title { color: #e74c3c; }
+
+  .wl-number {
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1;
+    color: #ffffff;
+  }
+
+  .wl-plus {
+    width: 100%;
+    padding: 20px;
+    border: none;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .wl-plus:active { transform: scale(0.95); }
+
+  .wl-card.wins .wl-plus {
+    background: #2ecc71;
+    color: #052e16;
+    box-shadow: 0 6px 18px rgba(46, 204, 113, 0.3);
+  }
+
+  .wl-card.losses .wl-plus {
+    background: #e74c3c;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(231, 76, 60, 0.3);
+  }
+
+  .wl-minus {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #21262d;
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .wl-minus:active { transform: scale(0.96); }
+
+  /* Bouton Reset commun */
   .btn-reset {
     width: 100%;
     padding: 12px;
@@ -243,7 +338,6 @@
     font-weight: 600;
     cursor: pointer;
   }
-
   .btn-reset.confirm {
     background: #e74c3c;
     color: #ffffff;
@@ -253,25 +347,65 @@
 </head>
 <body>
 
-  <div class="header">
-    <div class="top-row">
-      <span class="app-title">Gauntlet Remote</span>
-      <span class="sync-badge"><span class="sync-dot"></span><span id="sync-status">En ligne</span></span>
+  <!-- Onglets de navigation -->
+  <div class="tabs">
+    <button class="tab-btn active" data-target="view-gauntlet">🏆 Gauntlet</button>
+    <button class="tab-btn" data-target="view-score">📊 Compteur W/L</button>
+  </div>
+
+  <!-- VUE 1 : GAUNTLET -->
+  <div id="view-gauntlet" class="view-section active">
+    <div class="header-card">
+      <div class="top-row">
+        <span class="app-title">Gauntlet</span>
+        <span class="sync-badge"><span class="sync-dot"></span><span class="sync-text">Synchronisé</span></span>
+      </div>
+      <div id="current-display" class="current-display">Chargement...</div>
+      <div class="progress-bar-bg">
+        <div id="progress-bar" class="progress-bar-fill"></div>
+      </div>
     </div>
-    <div id="current-display" class="current-display">Chargement...</div>
-    <div class="progress-bar-bg">
-      <div id="progress-bar" class="progress-bar-fill"></div>
+
+    <div id="buttons-list" class="games-section"></div>
+
+    <div class="bottom-controls">
+      <div class="main-actions">
+        <button id="btn-prev" class="action-btn btn-prev">◀ Retour</button>
+        <button id="btn-next" class="action-btn btn-win">✔ GAGNÉ</button>
+      </div>
+      <button id="btn-reset-gauntlet" class="btn-reset">Réinitialiser le Gauntlet</button>
     </div>
   </div>
 
-  <div id="buttons-list" class="games-section"></div>
-
-  <div class="bottom-controls">
-    <div class="main-actions">
-      <button id="btn-prev" class="action-btn btn-prev">◀ Retour</button>
-      <button id="btn-next" class="action-btn btn-win">✔ GAGNÉ</button>
+  <!-- VUE 2 : COMPTEUR VICTOIRES / DÉFAITES -->
+  <div id="view-score" class="view-section">
+    <div class="header-card">
+      <div class="top-row">
+        <span class="app-title">Score Session</span>
+        <span class="sync-badge"><span class="sync-dot"></span><span class="sync-text">Synchronisé</span></span>
+      </div>
+      <div id="winrate-display" style="font-size: 14px; color: #cbd5e1; font-weight: 600;">Ratio : 0% de victoires</div>
     </div>
-    <button id="btn-reset" class="btn-reset">Réinitialiser le Gauntlet</button>
+
+    <div class="wl-grid">
+      <div class="wl-card wins">
+        <span class="wl-title">Victoires</span>
+        <span id="ctrl-wins" class="wl-number">0</span>
+        <button id="btn-win-plus" class="wl-plus">+1</button>
+        <button id="btn-win-minus" class="wl-minus">-1</button>
+      </div>
+
+      <div class="wl-card losses">
+        <span class="wl-title">Défaites</span>
+        <span id="ctrl-losses" class="wl-number">0</span>
+        <button id="btn-loss-plus" class="wl-plus">+1</button>
+        <button id="btn-loss-minus" class="wl-minus">-1</button>
+      </div>
+    </div>
+
+    <div class="bottom-controls">
+      <button id="btn-reset-score" class="btn-reset">Réinitialiser le compteur (0 - 0)</button>
+    </div>
   </div>
 
   <script type="module">
@@ -280,99 +414,127 @@
 
     // REMPLACE PAR TON URL FIREBASE :
     const firebaseConfig = {
-      databaseURL: "https://gauntlet-obs-default-rtdb.europe-west1.firebasedatabase.app"
+      databaseURL: "TON_URL_FIREBASE_ICI"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-    const indexRef = ref(db, 'gauntlet/currentIndex');
-
-    const games = ["Fortnite", "CS2", "Fall Guys", "Rocket League", "Brawlhalla"];
-    let currentIndex = 0;
-    let resetConfirmTimer = null;
 
     function vibrate(ms = 35) {
       if (navigator.vibrate) navigator.vibrate(ms);
     }
 
-    function updateIndex(newIdx) {
+    // --- GESTION DES ONGLETS ---
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        vibrate(20);
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      };
+    });
+
+    // --- LOGIQUE 1 : GAUNTLET ---
+    const indexRef = ref(db, 'gauntlet/currentIndex');
+    const games = ["Fortnite", "Fall Guys", "CS2", "Rocket League", "Brawlhalla"];
+    let currentIndex = 0;
+
+    function updateGauntlet(newIdx) {
       vibrate(40);
       const clamped = Math.max(0, Math.min(games.length, newIdx));
       set(indexRef, clamped);
     }
 
-    document.getElementById('btn-prev').onclick = () => updateIndex(currentIndex - 1);
-    document.getElementById('btn-next').onclick = () => updateIndex(currentIndex + 1);
+    document.getElementById('btn-prev').onclick = () => updateGauntlet(currentIndex - 1);
+    document.getElementById('btn-next').onclick = () => updateGauntlet(currentIndex + 1);
 
-    // Double confirmation sur le bouton Reset pour éviter les erreurs au doigt
-    const resetBtn = document.getElementById('btn-reset');
-    resetBtn.onclick = () => {
-      if (!resetBtn.classList.contains('confirm')) {
-        vibrate(25);
-        resetBtn.classList.add('confirm');
-        resetBtn.textContent = "Appuie encore pour confirmer le Reset";
-        resetConfirmTimer = setTimeout(() => {
-          resetBtn.classList.remove('confirm');
-          resetBtn.textContent = "Réinitialiser le Gauntlet";
-        }, 3000);
-      } else {
-        clearTimeout(resetConfirmTimer);
-        resetBtn.classList.remove('confirm');
-        resetBtn.textContent = "Réinitialiser le Gauntlet";
-        updateIndex(0);
-      }
-    };
-
-    function renderUI(current) {
+    function renderGauntlet(current) {
       const list = document.getElementById('buttons-list');
       const display = document.getElementById('current-display');
       const progFill = document.getElementById('progress-bar');
 
-      const pct = Math.min(100, Math.round((current / games.length) * 100));
-      progFill.style.width = `${pct}%`;
-
-      if (current >= games.length) {
-        display.textContent = "🏆 GAUNTLET TERMINÉ !";
-      } else {
-        display.textContent = `${current + 1}. ${games[current]}`;
-      }
+      progFill.style.width = `${Math.min(100, Math.round((current / games.length) * 100))}%`;
+      display.textContent = current >= games.length ? "🏆 GAUNTLET TERMINÉ !" : `${current + 1}. ${games[current]}`;
 
       list.innerHTML = '';
       games.forEach((name, idx) => {
         const btn = document.createElement('button');
         btn.className = 'game-btn';
-
-        let statusText = "À venir";
-        let pillContent = idx + 1;
+        let statusText = "À venir", pillContent = idx + 1;
 
         if (idx < current) {
-          btn.classList.add('done');
-          statusText = "Gagné";
-          pillContent = "✔";
+          btn.classList.add('done'); statusText = "Gagné"; pillContent = "✔";
         } else if (idx === current) {
-          btn.classList.add('active');
-          statusText = "En cours";
+          btn.classList.add('active'); statusText = "En cours";
         }
 
         btn.innerHTML = `
-          <div class="game-left">
-            <span class="step-pill">${pillContent}</span>
-            <span>${name}</span>
-          </div>
+          <div class="game-left"><span class="step-pill">${pillContent}</span><span>${name}</span></div>
           <span class="tag">${statusText}</span>
         `;
-
-        btn.onclick = () => updateIndex(idx);
+        btn.onclick = () => updateGauntlet(idx);
         list.appendChild(btn);
       });
     }
 
     onValue(indexRef, (snapshot) => {
-      const val = snapshot.val();
-      currentIndex = typeof val === 'number' ? val : 0;
-      document.getElementById('sync-status').textContent = "Synchronisé";
-      renderUI(currentIndex);
+      currentIndex = typeof snapshot.val() === 'number' ? snapshot.val() : 0;
+      renderGauntlet(currentIndex);
     });
+
+    // --- LOGIQUE 2 : COMPTEUR W/L ---
+    const scoreRef = ref(db, 'score');
+    let scoreData = { wins: 0, losses: 0 };
+
+    function updateScore(newWins, newLosses) {
+      vibrate(40);
+      set(scoreRef, {
+        wins: Math.max(0, newWins),
+        losses: Math.max(0, newLosses)
+      });
+    }
+
+    document.getElementById('btn-win-plus').onclick = () => updateScore(scoreData.wins + 1, scoreData.losses);
+    document.getElementById('btn-win-minus').onclick = () => updateScore(scoreData.wins - 1, scoreData.losses);
+    document.getElementById('btn-loss-plus').onclick = () => updateScore(scoreData.wins, scoreData.losses + 1);
+    document.getElementById('btn-loss-minus').onclick = () => updateScore(scoreData.wins, scoreData.losses - 1);
+
+    onValue(scoreRef, (snapshot) => {
+      const val = snapshot.val();
+      scoreData = { wins: val?.wins ?? 0, losses: val?.losses ?? 0 };
+      document.getElementById('ctrl-wins').textContent = scoreData.wins;
+      document.getElementById('ctrl-losses').textContent = scoreData.losses;
+
+      const total = scoreData.wins + scoreData.losses;
+      const wr = total > 0 ? Math.round((scoreData.wins / total) * 100) : 0;
+      document.getElementById('winrate-display').textContent = `Ratio : ${wr}% de victoires (${total} parties)`;
+    });
+
+    // --- DOUBLE CONFIRMATION RESET ---
+    function setupConfirmReset(btnId, defaultText, onConfirm) {
+      const btn = document.getElementById(btnId);
+      let timer = null;
+      btn.onclick = () => {
+        if (!btn.classList.contains('confirm')) {
+          vibrate(25);
+          btn.classList.add('confirm');
+          btn.textContent = "Appuie encore pour confirmer";
+          timer = setTimeout(() => {
+            btn.classList.remove('confirm');
+            btn.textContent = defaultText;
+          }, 3000);
+        } else {
+          clearTimeout(timer);
+          btn.classList.remove('confirm');
+          btn.textContent = defaultText;
+          onConfirm();
+        }
+      };
+    }
+
+    setupConfirmReset('btn-reset-gauntlet', 'Réinitialiser le Gauntlet', () => updateGauntlet(0));
+    setupConfirmReset('btn-reset-score', 'Réinitialiser le compteur (0 - 0)', () => updateScore(0, 0));
   </script>
 </body>
 </html>
