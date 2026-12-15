@@ -64,6 +64,18 @@
     text-shadow: 0 0 12px rgba(46, 204, 113, 0.5);
   }
 
+  /* Plus ou Moins (caché par défaut) */
+  .delta-box {
+    display: none;
+    background: rgba(241, 196, 15, 0.12);
+    border: 1px solid rgba(241, 196, 15, 0.35);
+  }
+  .delta-box .stat-label { color: #f1c40f; }
+  .delta-box .stat-value {
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(241, 196, 15, 0.45);
+  }
+
   /* Séparateur */
   .divider {
     width: 1px;
@@ -90,7 +102,16 @@
       <span class="stat-label">Victoires</span>
       <span id="wins-val" class="stat-value">0</span>
     </div>
+
     <div class="divider"></div>
+
+    <div id="delta-box" class="stat-box delta-box">
+      <span class="stat-label">+/-</span>
+      <span id="delta-val" class="stat-value"></span>
+    </div>
+
+    <div id="delta-divider" class="divider" style="display: none;"></div>
+
     <div class="stat-box loss-box">
       <span class="stat-label">Défaites</span>
       <span id="losses-val" class="stat-value">0</span>
@@ -101,7 +122,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-    // REMPLACE PAR TON URL FIREBASE :
     const firebaseConfig = {
       databaseURL: "https://gauntlet-obs-default-rtdb.europe-west1.firebasedatabase.app"
     };
@@ -110,10 +130,24 @@
     const db = getDatabase(app);
     const scoreRef = ref(db, 'score');
 
+    const deltaBox = document.getElementById('delta-box');
+    const deltaDivider = document.getElementById('delta-divider');
+    const deltaVal = document.getElementById('delta-val');
+
     onValue(scoreRef, (snapshot) => {
-      const data = snapshot.val() || { wins: 0, losses: 0 };
+      const data = snapshot.val() || { wins: 0, losses: 0, delta: "" };
       document.getElementById('wins-val').textContent = data.wins ?? 0;
       document.getElementById('losses-val').textContent = data.losses ?? 0;
+
+      const text = (data.delta ?? "").trim();
+      if (text !== "") {
+        deltaVal.textContent = text;
+        deltaBox.style.display = "flex";
+        deltaDivider.style.display = "block";
+      } else {
+        deltaBox.style.display = "none";
+        deltaDivider.style.display = "none";
+      }
     });
   </script>
 
