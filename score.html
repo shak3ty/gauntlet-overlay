@@ -14,7 +14,7 @@
     background: transparent;
     font-family: 'Poppins', 'Segoe UI', sans-serif;
     display: flex;
-    justify-content: flex-start;
+    justify-content: flex-end;
     overflow: hidden;
   }
 
@@ -37,6 +37,7 @@
     min-width: 75px;
     padding: 6px 12px;
     border-radius: 10px;
+    white-space: nowrap;
   }
 
   .stat-label {
@@ -64,7 +65,7 @@
     text-shadow: 0 0 12px rgba(46, 204, 113, 0.5);
   }
 
-  /* Plus ou Moins (caché par défaut) */
+  /* Points (caché par défaut) */
   .delta-box {
     display: none;
     background: rgba(241, 196, 15, 0.12);
@@ -106,7 +107,7 @@
     <div class="divider"></div>
 
     <div id="delta-box" class="stat-box delta-box">
-      <span class="stat-label">+/-</span>
+      <span class="stat-label">Points</span>
       <span id="delta-val" class="stat-value"></span>
     </div>
 
