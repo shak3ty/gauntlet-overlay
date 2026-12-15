@@ -9,416 +9,76 @@
 <title>Stream Remote</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&display=swap');
-
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-  }
-
-  body {
-    margin: 0;
-    padding: 16px;
-    min-height: 100dvh;
-    background: #0d1117;
-    color: #f8fafc;
-    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    max-width: 500px;
-    margin-inline: auto;
-  }
-
-  /* Barre d'onglets */
-  .tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    background: #161b22;
-    padding: 6px;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .tab-btn {
-    padding: 11px;
-    border: none;
-    border-radius: 10px;
-    background: transparent;
-    color: #94a3b8;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .tab-btn.active {
-    background: #f1c40f;
-    color: #0d1117;
-    box-shadow: 0 4px 12px rgba(241, 196, 15, 0.25);
-  }
-
-  .view-section {
-    display: none;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
-    gap: 14px;
-  }
-  .view-section.active {
-    display: flex;
-  }
-
-  /* --- STYLES COMMUNS --- */
-  .header-card {
-    background: #161b22;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 14px 16px;
-    text-align: center;
-  }
-
-  .top-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-  }
-
-  .app-title {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #f1c40f;
-  }
-
-  .sync-badge {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 20px;
-    background: rgba(46, 204, 113, 0.15);
-    color: #2ecc71;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .sync-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #2ecc71;
-  }
-
-  /* --- SECTION GAUNTLET --- */
-  .current-display {
-    font-size: 20px;
-    font-weight: 800;
-    color: #ffffff;
-    margin: 4px 0 10px 0;
-  }
-
-  .progress-bar-bg {
-    width: 100%;
-    height: 8px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-
-  .progress-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #2ecc71, #f1c40f);
-    width: 0%;
-    transition: width 0.35s ease;
-  }
-
-  .games-section {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex-grow: 1;
-    justify-content: center;
-  }
-
-  .game-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 13px 15px;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: #161b22;
-    color: #cbd5e1;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  body { margin: 0; padding: 16px; min-height: 100dvh; background: #0d1117; color: #f8fafc; font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif; display: flex; flex-direction: column; gap: 14px; max-width: 500px; margin-inline: auto; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #161b22; padding: 6px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); }
+  .tab-btn { padding: 11px; border: none; border-radius: 10px; background: transparent; color: #94a3b8; font-family: inherit; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; transition: all 0.2s; }
+  .tab-btn.active { background: #f1c40f; color: #0d1117; box-shadow: 0 4px 12px rgba(241, 196, 15, 0.25); }
+  .view-section { display: none; flex-direction: column; justify-content: space-between; flex-grow: 1; gap: 14px; }
+  .view-section.active { display: flex; }
+  .header-card { background: #161b22; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 14px 16px; text-align: center; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .app-title { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #f1c40f; }
+  .sync-badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 20px; background: rgba(46, 204, 113, 0.15); color: #2ecc71; display: flex; align-items: center; gap: 5px; }
+  .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #2ecc71; }
+  .current-display { font-size: 20px; font-weight: 800; color: #ffffff; margin: 4px 0 10px 0; }
+  .progress-bar-bg { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 4px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #2ecc71, #f1c40f); width: 0%; transition: width 0.35s ease; }
+  .games-section { display: flex; flex-direction: column; gap: 8px; flex-grow: 1; justify-content: center; }
+  .game-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 13px 15px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); background: #161b22; color: #cbd5e1; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   .game-btn:active { transform: scale(0.98); }
-
-  .game-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .step-pill {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.06);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 800;
-  }
-
-  .tag {
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    padding: 4px 8px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.05);
-    color: #64748b;
-  }
-
-  .game-btn.done {
-    background: rgba(46, 204, 113, 0.08);
-    border-color: rgba(46, 204, 113, 0.25);
-    color: #94a3b8;
-  }
+  .game-left { display: flex; align-items: center; gap: 12px; }
+  .step-pill { width: 26px; height: 26px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+  .tag { font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); color: #64748b; }
+  .game-btn.done { background: rgba(46, 204, 113, 0.08); border-color: rgba(46, 204, 113, 0.25); color: #94a3b8; }
   .game-btn.done .step-pill { background: #2ecc71; color: #0d1117; }
   .game-btn.done .tag { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
-
-  .game-btn.active {
-    background: rgba(241, 196, 15, 0.14);
-    border: 2px solid #f1c40f;
-    color: #ffffff;
-  }
+  .game-btn.active { background: rgba(241, 196, 15, 0.14); border: 2px solid #f1c40f; color: #ffffff; }
   .game-btn.active .step-pill { background: #f1c40f; color: #0d1117; }
   .game-btn.active .tag { background: #f1c40f; color: #0d1117; }
-
-  .bottom-controls {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-bottom: env(safe-area-inset-bottom, 4px);
-  }
-
-  .main-actions {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 10px;
-  }
-
-  .action-btn {
-    border: none;
-    border-radius: 16px;
-    padding: 16px 14px;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 800;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
+  .bottom-controls { display: flex; flex-direction: column; gap: 10px; padding-bottom: env(safe-area-inset-bottom, 4px); }
+  .main-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+  .action-btn { border: none; border-radius: 16px; padding: 16px 14px; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
   .action-btn:active { transform: scale(0.96); }
-
-  .btn-prev {
-    background: #21262d;
-    color: #e2e8f0;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .btn-win {
-    background: linear-gradient(135deg, #2ecc71, #27ae60);
-    color: #052e16;
-    font-size: 17px;
-  }
-
-  /* --- SECTION COMPTEUR W/L --- */
-  .wl-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    align-items: center;
-  }
-
-  .wl-card {
-    background: #161b22;
-    border-radius: 18px;
-    padding: 18px 14px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
+  .btn-prev { background: #21262d; color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.1); }
+  .btn-win { background: linear-gradient(135deg, #2ecc71, #27ae60); color: #052e16; font-size: 17px; }
+  .wl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
+  .wl-card { background: #161b22; border-radius: 18px; padding: 18px 14px; display: flex; flex-direction: column; align-items: center; gap: 14px; border: 1px solid rgba(255, 255, 255, 0.08); }
   .wl-card.wins { border-color: rgba(46, 204, 113, 0.35); }
   .wl-card.losses { border-color: rgba(231, 76, 60, 0.35); }
-
-  .wl-title {
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
+  .wl-title { font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
   .wl-card.wins .wl-title { color: #2ecc71; }
   .wl-card.losses .wl-title { color: #e74c3c; }
-
-  .wl-number {
-    font-size: 54px;
-    font-weight: 800;
-    line-height: 1;
-    color: #ffffff;
-  }
-
-  .wl-plus {
-    width: 100%;
-    padding: 20px;
-    border: none;
-    border-radius: 14px;
-    font-family: inherit;
-    font-size: 24px;
-    font-weight: 800;
-    cursor: pointer;
-  }
+  .wl-number { font-size: 54px; font-weight: 800; line-height: 1; color: #ffffff; }
+  .wl-plus { width: 100%; padding: 20px; border: none; border-radius: 14px; font-family: inherit; font-size: 24px; font-weight: 800; cursor: pointer; }
   .wl-plus:active { transform: scale(0.95); }
-
-  .wl-card.wins .wl-plus {
-    background: #2ecc71;
-    color: #052e16;
-    box-shadow: 0 6px 18px rgba(46, 204, 113, 0.3);
-  }
-
-  .wl-card.losses .wl-plus {
-    background: #e74c3c;
-    color: #ffffff;
-    box-shadow: 0 6px 18px rgba(231, 76, 60, 0.3);
-  }
-
-  .wl-minus {
-    width: 100%;
-    padding: 12px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: #21262d;
-    color: #cbd5e1;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 800;
-    cursor: pointer;
-  }
+  .wl-card.wins .wl-plus { background: #2ecc71; color: #052e16; box-shadow: 0 6px 18px rgba(46, 204, 113, 0.3); }
+  .wl-card.losses .wl-plus { background: #e74c3c; color: #ffffff; box-shadow: 0 6px 18px rgba(231, 76, 60, 0.3); }
+  .wl-minus { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); background: #21262d; color: #cbd5e1; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
   .wl-minus:active { transform: scale(0.96); }
-
-  /* --- CARTE +/- RR / PRIME --- */
-  .delta-card {
-    background: #161b22;
-    border: 1px solid rgba(241, 196, 15, 0.35);
-    border-radius: 16px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .delta-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .delta-title {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    color: #f1c40f;
-  }
-
-  .delta-hint {
-    font-size: 11px;
-    color: #64748b;
-  }
-
-  .delta-controls {
-    display: flex;
-    gap: 8px;
-  }
-
-  .delta-input {
-    flex: 1;
-    min-width: 0;
-    background: #0d1117;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 10px;
-    padding: 11px 12px;
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 600;
-    user-select: text;
-  }
-  .delta-input:focus {
-    outline: none;
-    border-color: #f1c40f;
-  }
-
-  .btn-delta-clear {
-    padding: 0 14px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: #21262d;
-    color: #cbd5e1;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-  }
+  .delta-card { background: #161b22; border: 1px solid rgba(241, 196, 15, 0.35); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .delta-card.msg-card { border-color: rgba(56, 189, 248, 0.35); }
+  .delta-header { display: flex; justify-content: space-between; align-items: center; }
+  .delta-title { font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #f1c40f; }
+  .delta-card.msg-card .delta-title { color: #38bdf8; }
+  .delta-hint { font-size: 11px; color: #64748b; }
+  .delta-controls { display: flex; gap: 8px; }
+  .delta-input { flex: 1; min-width: 0; background: #0d1117; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 11px 12px; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 600; user-select: text; }
+  .delta-input:focus { outline: none; border-color: #f1c40f; }
+  .delta-card.msg-card .delta-input:focus { border-color: #38bdf8; }
+  .btn-delta-clear { padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: #21262d; color: #cbd5e1; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
   .btn-delta-clear:active { transform: scale(0.95); }
-
-  /* Bouton Reset commun */
-  .btn-reset {
-    width: 100%;
-    padding: 12px;
-    border-radius: 12px;
-    border: 1px solid rgba(231, 76, 60, 0.3);
-    background: rgba(231, 76, 60, 0.1);
-    color: #f87171;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .btn-reset.confirm {
-    background: #e74c3c;
-    color: #ffffff;
-    border-color: #e74c3c;
-  }
+  .btn-reset { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(231, 76, 60, 0.3); background: rgba(231, 76, 60, 0.1); color: #f87171; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn-reset.confirm { background: #e74c3c; color: #ffffff; border-color: #e74c3c; }
 </style>
 </head>
 <body>
 
-  <!-- Onglets de navigation -->
   <div class="tabs">
     <button class="tab-btn active" data-target="view-gauntlet">🏆 Gauntlet</button>
     <button class="tab-btn" data-target="view-score">📊 Compteur W/L</button>
   </div>
 
-  <!-- VUE 1 : GAUNTLET -->
   <div id="view-gauntlet" class="view-section active">
     <div class="header-card">
       <div class="top-row">
@@ -442,7 +102,6 @@
     </div>
   </div>
 
-  <!-- VUE 2 : COMPTEUR VICTOIRES / DÉFAITES -->
   <div id="view-score" class="view-section">
     <div class="header-card">
       <div class="top-row">
@@ -468,15 +127,25 @@
       </div>
     </div>
 
-    <!-- CHAMP CENTRAL +/- -->
     <div class="delta-card">
       <div class="delta-header">
-        <span class="delta-title">Plus ou Moins (RR / Prime)</span>
+        <span class="delta-title">Points (RR / Prime)</span>
         <span class="delta-hint">Vide = masqué</span>
       </div>
       <div class="delta-controls">
         <input type="text" id="delta-input" class="delta-input" placeholder="Ex: +45 RR ou -250" autocomplete="off">
         <button id="btn-delta-clear" class="btn-delta-clear">Effacer</button>
+      </div>
+    </div>
+
+    <div class="delta-card msg-card">
+      <div class="delta-header">
+        <span class="delta-title">Message Overlay</span>
+        <span class="delta-hint">Vide = masqué</span>
+      </div>
+      <div class="delta-controls">
+        <input type="text" id="message-input" class="delta-input" placeholder="Petit message sous le score..." autocomplete="off">
+        <button id="btn-message-clear" class="btn-delta-clear">Effacer</button>
       </div>
     </div>
 
@@ -500,7 +169,6 @@
       if (navigator.vibrate) navigator.vibrate(ms);
     }
 
-    // --- GESTION DES ONGLETS ---
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.onclick = () => {
         vibrate(20);
@@ -511,7 +179,6 @@
       };
     });
 
-    // --- LOGIQUE 1 : GAUNTLET ---
     const indexRef = ref(db, 'gauntlet/currentIndex');
     const games = ["Fortnite", "Fall Guys", "CS2", "Rocket League", "Brawlhalla"];
     let currentIndex = 0;
@@ -559,16 +226,17 @@
       renderGauntlet(currentIndex);
     });
 
-    // --- LOGIQUE 2 : COMPTEUR W/L + PLUS OU MOINS ---
     const scoreRef = ref(db, 'score');
     const deltaInput = document.getElementById('delta-input');
-    let scoreData = { wins: 0, losses: 0, delta: "" };
+    const messageInput = document.getElementById('message-input');
+    let scoreData = { wins: 0, losses: 0, delta: "", message: "" };
 
-    function updateScore(newWins, newLosses, newDelta = scoreData.delta) {
+    function updateScore(newWins, newLosses, newDelta = scoreData.delta, newMessage = scoreData.message) {
       set(scoreRef, {
         wins: Math.max(0, newWins),
         losses: Math.max(0, newLosses),
-        delta: newDelta
+        delta: newDelta,
+        message: newMessage
       });
     }
 
@@ -578,13 +246,23 @@
     document.getElementById('btn-loss-minus').onclick = () => { vibrate(40); updateScore(scoreData.wins, scoreData.losses - 1); };
 
     deltaInput.addEventListener('input', () => {
-      updateScore(scoreData.wins, scoreData.losses, deltaInput.value);
+      updateScore(scoreData.wins, scoreData.losses, deltaInput.value, scoreData.message);
     });
 
     document.getElementById('btn-delta-clear').onclick = () => {
       vibrate(30);
       deltaInput.value = "";
-      updateScore(scoreData.wins, scoreData.losses, "");
+      updateScore(scoreData.wins, scoreData.losses, "", scoreData.message);
+    };
+
+    messageInput.addEventListener('input', () => {
+      updateScore(scoreData.wins, scoreData.losses, scoreData.delta, messageInput.value);
+    });
+
+    document.getElementById('btn-message-clear').onclick = () => {
+      vibrate(30);
+      messageInput.value = "";
+      updateScore(scoreData.wins, scoreData.losses, scoreData.delta, "");
     };
 
     onValue(scoreRef, (snapshot) => {
@@ -592,7 +270,8 @@
       scoreData = {
         wins: val?.wins ?? 0,
         losses: val?.losses ?? 0,
-        delta: val?.delta ?? ""
+        delta: val?.delta ?? "",
+        message: val?.message ?? ""
       };
       document.getElementById('ctrl-wins').textContent = scoreData.wins;
       document.getElementById('ctrl-losses').textContent = scoreData.losses;
@@ -600,13 +279,15 @@
       if (document.activeElement !== deltaInput) {
         deltaInput.value = scoreData.delta;
       }
+      if (document.activeElement !== messageInput) {
+        messageInput.value = scoreData.message;
+      }
 
       const total = scoreData.wins + scoreData.losses;
       const wr = total > 0 ? Math.round((scoreData.wins / total) * 100) : 0;
       document.getElementById('winrate-display').textContent = `Ratio : ${wr}% de victoires (${total} parties)`;
     });
 
-    // --- DOUBLE CONFIRMATION RESET ---
     function setupConfirmReset(btnId, defaultText, onConfirm) {
       const btn = document.getElementById(btnId);
       let timer = null;
@@ -632,7 +313,8 @@
     setupConfirmReset('btn-reset-score', 'Réinitialiser le compteur (0 - 0)', () => {
       vibrate(40);
       deltaInput.value = "";
-      updateScore(0, 0, "");
+      messageInput.value = "";
+      updateScore(0, 0, "", "");
     });
   </script>
 </body>
