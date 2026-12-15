@@ -18,10 +18,18 @@
     overflow: hidden;
   }
 
+  #overlay-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min-content;
+  }
+
   #score-container {
     display: flex;
     align-items: center;
     gap: 14px;
+    width: max-content;
     background: rgba(13, 17, 23, 0.96);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -94,29 +102,52 @@
     color: #ffffff;
     text-shadow: 0 0 12px rgba(231, 76, 60, 0.5);
   }
+
+  /* Boîte à message (cachée par défaut) */
+  #message-box {
+    display: none;
+    width: 100%;
+    background: rgba(13, 17, 23, 0.96);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 10px 16px;
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+  }
 </style>
 </head>
 <body>
 
-  <div id="score-container">
-    <div class="stat-box win-box">
-      <span class="stat-label">Victoires</span>
-      <span id="wins-val" class="stat-value">0</span>
+  <div id="overlay-wrapper">
+    <div id="score-container">
+      <div class="stat-box win-box">
+        <span class="stat-label">Victoires</span>
+        <span id="wins-val" class="stat-value">0</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="delta-box" class="stat-box delta-box">
+        <span class="stat-label">Points</span>
+        <span id="delta-val" class="stat-value"></span>
+      </div>
+
+      <div id="delta-divider" class="divider" style="display: none;"></div>
+
+      <div class="stat-box loss-box">
+        <span class="stat-label">Défaites</span>
+        <span id="losses-val" class="stat-value">0</span>
+      </div>
     </div>
 
-    <div class="divider"></div>
-
-    <div id="delta-box" class="stat-box delta-box">
-      <span class="stat-label"> +/- ELO</span>
-      <span id="delta-val" class="stat-value"></span>
-    </div>
-
-    <div id="delta-divider" class="divider" style="display: none;"></div>
-
-    <div class="stat-box loss-box">
-      <span class="stat-label">Défaites</span>
-      <span id="losses-val" class="stat-value">0</span>
-    </div>
+    <div id="message-box"></div>
   </div>
 
   <script type="module">
@@ -134,9 +165,10 @@
     const deltaBox = document.getElementById('delta-box');
     const deltaDivider = document.getElementById('delta-divider');
     const deltaVal = document.getElementById('delta-val');
+    const messageBox = document.getElementById('message-box');
 
     onValue(scoreRef, (snapshot) => {
-      const data = snapshot.val() || { wins: 0, losses: 0, delta: "" };
+      const data = snapshot.val() || { wins: 0, losses: 0, delta: "", message: "" };
       document.getElementById('wins-val').textContent = data.wins ?? 0;
       document.getElementById('losses-val').textContent = data.losses ?? 0;
 
@@ -148,6 +180,14 @@
       } else {
         deltaBox.style.display = "none";
         deltaDivider.style.display = "none";
+      }
+
+      const msg = (data.message ?? "").trim();
+      if (msg !== "") {
+        messageBox.textContent = msg;
+        messageBox.style.display = "block";
+      } else {
+        messageBox.style.display = "none";
       }
     });
   </script>
